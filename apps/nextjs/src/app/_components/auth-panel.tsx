@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
 type AuthMode = "login" | "signup" | "forgot";
 
@@ -15,7 +15,7 @@ export function AuthPanel() {
     setShowPassword(false);
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setNotice(
       mode === "forgot"
