@@ -357,3 +357,7 @@
     min-height: 45px;
   }
 }
+
+.agni-auth-action .auth-form {
+  display: grid;
+}
