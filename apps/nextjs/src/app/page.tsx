@@ -1,41 +1,48 @@
-import { Suspense } from "react";
-
-import { HydrateClient, prefetch, trpc } from "~/trpc/server";
+import { AgniBackground } from "./_components/agni-background";
 import { AuthShowcase } from "./_components/auth-showcase";
-import {
-  CreatePostForm,
-  PostCardSkeleton,
-  PostList,
-} from "./_components/posts";
 
 export default function HomePage() {
-  prefetch(trpc.post.all.queryOptions());
-
   return (
-    <HydrateClient>
-      <main className="container h-screen py-16">
-        <div className="flex flex-col items-center justify-center gap-4">
-          <h1 className="text-5xl font-extrabold tracking-tight sm:text-[5rem]">
-            Create <span className="text-primary">T3</span> Turbo
-          </h1>
-          <AuthShowcase />
+    <main className="agni-shell">
+      <AgniBackground />
+      <div className="agni-noise" aria-hidden="true" />
+      <header className="agni-header">
+        <a className="agni-brand" href="/" aria-label="Agni Promax home">
+          <span className="agni-brand-mark">A</span>
+          <span>AGNI <b>PROMAX</b></span>
+        </a>
+        <span className="agni-status"><i /> SYSTEM ONLINE</span>
+      </header>
 
-          <CreatePostForm />
-          <div className="w-full max-w-2xl overflow-y-scroll">
-            <Suspense
-              fallback={
-                <div className="flex w-full flex-col gap-4">
-                  <PostCardSkeleton />
-                  <PostCardSkeleton />
-                  <PostCardSkeleton />
-                </div>
-              }
-            >
-              <PostList />
-            </Suspense>
+      <section className="agni-hero">
+        <div className="agni-eyebrow"><span /> THE NEXT LEVEL STARTS HERE</div>
+        <h1>YOUR VISION.<br /><span>YOUR CONTROL.</span></h1>
+        <p className="agni-description">
+          Bigger dreams. Smarter tools. One powerful space to build what comes next.
+        </p>
+
+        <div className="agni-access-card">
+          <div className="agni-card-top">
+            <span className="agni-card-kicker">ACCESS YOUR SPACE</span>
+            <span className="agni-card-line" />
+          </div>
+          <h2>Welcome to <span>Agni Promax</span></h2>
+          <p className="agni-card-copy">Sign in securely to continue your journey.</p>
+          <div className="agni-auth-action"><AuthShowcase /></div>
+          <div className="agni-card-foot">
+            <span><i /> SECURE ACCESS</span>
+            <span>BUILT FOR WHAT'S NEXT</span>
           </div>
         </div>
-      </main>
-    </HydrateClient>
+
+        <div className="agni-bottom-note">
+          <span>01 / INNOVATE</span><span>02 / BUILD</span><span>03 / RISE</span>
+        </div>
+      </section>
+      <footer className="agni-footer">
+        <span>© {new Date().getFullYear()} AGNI PROMAX</span>
+        <span>POWERED BY PURPOSE</span>
+      </footer>
+    </main>
   );
 }
