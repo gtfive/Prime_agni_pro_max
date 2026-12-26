@@ -16,11 +16,11 @@ export const metadata: Metadata = {
       ? "https://turbo.t3.gg"
       : "http://localhost:3000",
   ),
-  title: "Create T3 Turbo",
-  description: "Simple monorepo with shared backend for web & mobile apps",
+  title: "Agni Promax",
+  description: "Bigger dreams. Smarter tools. Your control.",
   openGraph: {
-    title: "Create T3 Turbo",
-    description: "Simple monorepo with shared backend for web & mobile apps",
+    title: "Agni Promax",
+    description: "Bigger dreams. Smarter tools. Your control.",
     url: "https://create-t3-turbo.vercel.app",
     siteName: "Create T3 Turbo",
   },
